@@ -1,0 +1,25 @@
+resources:
+- manifests.yaml
+- service.yaml
+
+configurations:
+- kustomizeconfig.yaml
+
+# patches:
+#   - target:
+#       group: admissionregistration.k8s.io
+#       version: v1
+#       kind: MutatingWebhookConfiguration
+#       name: ansch-mutating-webhook-configuration
+#     path: namespace_selector_patch.yaml
+
+patchesJson6902:
+- target:
+    group: admissionregistration.k8s.io
+    version: v1
+    kind: MutatingWebhookConfiguration
+    name: mutating-webhook-configuration
+  path: namespace_selector_patch.yaml
+
+
+

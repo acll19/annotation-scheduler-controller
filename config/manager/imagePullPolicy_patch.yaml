@@ -1,0 +1,11 @@
+# So that we can run it in KinD without the need to set a registry name in the image
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: controller-manager  # Make sure this matches your deployment name
+spec:
+  template:
+    spec:
+      containers:
+      - name: manager          # Make sure this matches your container name
+        imagePullPolicy: Never
